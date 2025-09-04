@@ -189,6 +189,12 @@ function createContributionChart() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+                padding: {
+                    top: 20,
+                    bottom: 20
+                }
+            },
             plugins: {
                 legend: {
                     display: false
@@ -209,25 +215,42 @@ function createContributionChart() {
             scales: {
                 y: {
                     beginAtZero: true,
+                    max: 250, // Set maximum value to prevent chart from being too tall
                     title: {
                         display: true,
-                        text: 'Unit Contribution ($)'
+                        text: 'Unit Contribution ($)',
+                        font: {
+                            size: 14,
+                            weight: 'bold'
+                        }
                     },
                     ticks: {
                         callback: function(value) {
                             return '$' + value.toFixed(0);
+                        },
+                        font: {
+                            size: 12
                         }
+                    },
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.1)'
                     }
                 },
                 x: {
                     ticks: {
                         maxRotation: 45,
-                        minRotation: 45
+                        minRotation: 45,
+                        font: {
+                            size: 11
+                        }
+                    },
+                    grid: {
+                        display: false
                     }
                 }
             },
             animation: {
-                duration: 2000,
+                duration: 1500,
                 easing: 'easeInOutQuart'
             }
         }

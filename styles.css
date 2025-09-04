@@ -280,6 +280,12 @@ body {
     border-radius: 12px;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     margin-bottom: 3rem;
+    height: 500px; /* Fixed height for chart container */
+}
+
+.chart-container canvas {
+    max-height: 400px !important;
+    height: 400px !important;
 }
 
 .chart-container h3 {
@@ -603,6 +609,18 @@ tr:hover {
     }
 }
 
+@media (max-width: 768px) {
+    .chart-container {
+        height: 400px;
+        padding: 1.5rem;
+    }
+    
+    .chart-container canvas {
+        max-height: 300px !important;
+        height: 300px !important;
+    }
+}
+
 @media (max-width: 480px) {
     .container {
         padding: 0 15px;
@@ -627,6 +645,16 @@ tr:hover {
     .hero-stats {
         flex-direction: column;
         gap: 1.5rem;
+    }
+    
+    .chart-container {
+        height: 350px;
+        padding: 1rem;
+    }
+    
+    .chart-container canvas {
+        max-height: 250px !important;
+        height: 250px !important;
     }
 }
 
